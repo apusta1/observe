@@ -1,31 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SWF with Ruffle</title>
+    <title>SWF dengan Ruffle</title>
+    <style>
+        /* Penting: Ruffle butuh container yang memiliki tinggi dan lebar yang jelas */
+        #ruffle-container {
+            width: 100%;
+            max-width: 800px; /* Sesuaikan dengan ukuran ideal game/aplikasi Flash Anda */
+            height: 600px;    /* Jangan biarkan 0 atau auto tanpa batasan */
+            margin: 0 auto;
+            background-color: #000; /* Warna hitam sebagai background loading */
+        }
+    </style>
 </head>
 <body>
-    <!-- Ruffle container -->
+
     <div id="ruffle-container"></div>
 
-    <!-- Load Ruffle from CDN -->
     <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 
     <script>
         window.RufflePlayer = window.RufflePlayer || {};
 
-        window.addEventListener("DOMContentLoaded", () => {
-            // Create the Ruffle player instance
+        window.addEventListener("load", () => {
             const ruffle = window.RufflePlayer.newest();
-
-            // Find the container and the SWF file
             const container = document.getElementById("ruffle-container");
-            const swfUrl = "https://apusta1.github.io/labobs_en.swf"; // Replace with your SWF file path
+            
+            // Konfigurasi opsi player (opsional tapi disarankan)
+            const player = ruffle.createPlayer(container, {
+                letterbox: "on",
+                autoplay: "on",
+                unmuteOverlay: "hidden"
+            });
 
-            // Create and start the player
-            const player = ruffle.createPlayer(container, { /* options */ });
-            player.load(swfUrl);
+            // File SWF target
+            const swfUrl = "https://apusta1.github.io/labobs_en.swf";
+
+            player.load(swfUrl).catch((error) => {
+                console.error("Gagal memuat SWF:", error);
+            });
         });
     </script>
 </body>
