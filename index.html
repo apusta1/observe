@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWF with Ruffle</title>
+</head>
+<body>
+    <!-- Ruffle container -->
+    <div id="ruffle-container"></div>
+
+    <!-- Load Ruffle from CDN -->
+    <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+
+    <script>
+        window.RufflePlayer = window.RufflePlayer || {};
+
+        window.addEventListener("DOMContentLoaded", () => {
+            // Create the Ruffle player instance
+            const ruffle = window.RufflePlayer.newest();
+
+            // Find the container and the SWF file
+            const container = document.getElementById("ruffle-container");
+            const swfUrl = "https://apusta1.github.io/labobs_en.swf"; // Replace with your SWF file path
+
+            // Create and start the player
+            const player = ruffle.createPlayer(container, { /* options */ });
+            player.load(swfUrl);
+        });
+    </script>
+</body>
+</html>
