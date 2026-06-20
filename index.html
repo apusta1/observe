@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SWF dengan Ruffle</title>
     <style>
-        /* Penting: Ruffle butuh container yang memiliki tinggi dan lebar yang jelas */
         #ruffle-container {
             width: 100%;
-            max-width: 800px; /* Sesuaikan dengan ukuran ideal game/aplikasi Flash Anda */
-            height: 600px;    /* Jangan biarkan 0 atau auto tanpa batasan */
-            margin: 0 auto;
-            background-color: #000; /* Warna hitam sebagai background loading */
+            max-width: 800px;
+            height: 600px;
+            margin: 20px auto;
+            background-color: #000;
         }
     </style>
 </head>
@@ -22,25 +21,44 @@
     <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 
     <script>
+        // Pastikan RufflePlayer sudah terdefinisi
         window.RufflePlayer = window.RufflePlayer || {};
 
-        window.addEventListener("load", () => {
+        window.addEventListener("load", async () => {
             const ruffle = window.RufflePlayer.newest();
             const container = document.getElementById("ruffle-container");
-            
-            // Konfigurasi opsi player (opsional tapi disarankan)
-            const player = ruffle.createPlayer(container, {
-                letterbox: "on",
-                autoplay: "on",
-                unmuteOverlay: "hidden"
-            });
 
-            // File SWF target
+            if (!ruffle) {
+                console.error("Ruffle gagal dimuat dari CDN.");
+                return;
+            }
+
+            // Bersihkan container terlebih dahulu untuk memastikan tidak ada duplikasi elemen yang "terputus"
+            container.innerHTML = "";
+
+            // Buat player baru
+            const player = ruffle.createPlayer();
+            
+            // Masukkan player ke dalam container HTML kita
+            container.appendChild(player);
+
+            // Konfigurasi opsional
+            player.style.width = "100%";
+            player.style.height = "100%";
+
+            // Panggil file SWF
             const swfUrl = "https://apusta1.github.io/labobs_en.swf";
 
-            player.load(swfUrl).catch((error) => {
+            try {
+                await player.load({
+                    url: swfUrl,
+                    autoplay: "on",
+                    allowScriptAccess: true
+                });
+                console.log("SWF berhasil dimuat!");
+            } catch (error) {
                 console.error("Gagal memuat SWF:", error);
-            });
+            }
         });
     </script>
 </body>
