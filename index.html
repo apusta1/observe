@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SWF dengan Ruffle</title>
+    <title>Lab Observasi Batuan</title>
     <style>
         #ruffle-container {
             width: 100%;
@@ -53,7 +53,8 @@
                 await player.load({
                     url: swfUrl,
                     autoplay: "on",
-                    allowScriptAccess: true
+                    allowScriptAccess: true,
+                    unmuteOverlay: "hidden"
                 });
                 console.log("SWF berhasil dimuat!");
             } catch (error) {
